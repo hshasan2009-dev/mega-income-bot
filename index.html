@@ -5144,16 +5144,11 @@
 
         function adminApproveGmail(key, targetUserId) {
             let gmailAmount = parseFloat(dynamicTaskRewards.gmailTask || 15.00);
-            db.ref('gmail_submits/' + key).once('value').catch(() => null).then((ss) => {
-                let rec = (ss && ss.val()) || {};
-                let upd = { status: "Success", amount: gmailAmount, approvedAt: Date.now() };
-                if (rec.gmPass) return db.ref('gmail_submits/' + key).update(upd);
-                // পুরনো রিকোয়েস্ট (সাবমিটের সময় পাসওয়ার্ড সেভ হয়নি): বর্তমান পাসওয়ার্ড আলাদা চিহ্নসহ রাখা হয়
-                return db.ref('gmail_admin_credentials').once('value').catch(() => null).then((cs) => {
-                    let cv = (cs && cs.val()) || {};
-                    upd.gmPassLegacy = String(cv.password || dynamicGmailPass || "");
-                    return db.ref('gmail_submits/' + key).update(upd);
-                });
+            // অ্যাকসেপ্টের মুহূর্তের পাসওয়ার্ডটি রেকর্ডে রেখে দেওয়া হয়, যাতে পরে পাসওয়ার্ড বদলালেও কার্ডে ঠিক পাসওয়ার্ডটাই যায়
+            db.ref('gmail_admin_credentials').once('value').catch(() => null).then((cs) => {
+                let cv = (cs && cs.val()) || {};
+                let gmPassNow = String(cv.password || dynamicGmailPass || "");
+                return db.ref('gmail_submits/' + key).update({ status: "Success", amount: gmailAmount, approvedAt: Date.now(), gmPass: gmPassNow });
             }).then(() => {
                 window.mpNotify && mpNotify('gm', key);
                 try { gmVaultSave(key); } catch (e) {}
@@ -7706,8 +7701,7 @@
                     userName: currentUserKey,
                     date: currentDate, 
                     info: gmailData, 
-                    status: "Pending",
-                    gmPass: String(dynamicGmailPass || "")
+                    status: "Pending" 
                 };
 
                 db.ref('gmail_submits/' + gId).set(gmailObj).then(function(){ window.mpNotify && mpNotify('gm', gId); });
@@ -10505,6 +10499,96 @@ body:has(#tgGate.show) .mp-ov{z-index:2147483001 !important}
         card.insertAdjacentHTML('beforeend', '<span class="au-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>');
         card.addEventListener('click', window.auOpen);
         card.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); window.auOpen(); } });
+    }
+})();
+</script>
+<script>
+/* ===== রেফার লিংক → "অ্যাপ ইনস্টল করুন" কার্ড; অ্যাপ প্রথমবার খুললে রেফার কোড নিজে বসে যাওয়া ===== */
+(function () {
+    var APK = 'https://github.com/hshasan2009-dev/mega-income-app/releases/latest/download/Mega-Income.apk';
+    function api() { try { return TG_API; } catch (e) { return 'https://megaincome-verify.hshasan2009.workers.dev'; } }
+    function inApp() { return /; wv\)/i.test(navigator.userAgent) || /MegaIncomeApp/i.test(navigator.userAgent); }
+    function standalone() { return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true; }
+    function isAndroid() { return /android/i.test(navigator.userAgent); }
+    function inTelegram() { try { return !!(window.Telegram && Telegram.WebApp && Telegram.WebApp.initData); } catch (e) { return false; } }
+    function fp() {
+        var w = screen.width || 0, h = screen.height || 0, tz = '';
+        try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+        return { sw: Math.min(w, h), sh: Math.max(w, h), dpr: window.devicePixelRatio || 1, lang: navigator.language || '', tz: tz };
+    }
+    function post(path, data) {
+        return fetch(api() + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data), keepalive: true }).then(function (r) { return r.json(); });
+    }
+    var q = new URLSearchParams(location.search);
+    var code = q.get('ref') || q.get('invite') || q.get('start') || q.get('startapp') || '';
+    var validCode = /^\d{10}$/.test(code);
+
+    /* ১) ব্রাউজারে রেফার লিংক খুললে (Android): ইনস্টল কার্ড */
+    function showLanding() {
+        var st = document.createElement('style');
+        st.textContent = '#refLand{position:fixed;inset:0;z-index:2147483640;overflow-y:auto;color:var(--txt,#fff);font-family:inherit;background:radial-gradient(120% 60% at 50% 0%,rgba(var(--accrgb,233,196,106),.14),transparent 60%),var(--bg3,#070d1a)}'
+            + '#refLand .rl-top{display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--bar,#0b1220);border-bottom:2px solid var(--acc,#e9c46a)}'
+            + '#refLand .rl-top img{width:40px;height:40px;border-radius:11px}#refLand .rl-top b{font-size:19px;font-weight:800;color:var(--acc,#e9c46a)}'
+            + '#refLand .rl-wrap{max-width:430px;margin:0 auto;padding:26px 20px 30px}'
+            + '#refLand .rl-tag{font-size:13px;font-weight:800;letter-spacing:.3px;color:var(--acc,#e9c46a);margin-bottom:12px}'
+            + '#refLand h1{margin:0 0 14px;font-size:34px;line-height:1.3;font-weight:800;color:var(--txt,#fff)}#refLand h1 span{color:var(--acc,#e9c46a)}'
+            + '#refLand .rl-p{margin:0 0 22px;font-size:15.5px;line-height:1.7;color:var(--txt2,#c9d0de)}'
+            + '#refLand .rl-stats{display:flex;border-top:1px solid var(--bd2,#2c3447);border-bottom:1px solid var(--bd2,#2c3447);margin-bottom:24px}'
+            + '#refLand .rl-st{flex:1;padding:14px 8px 14px 12px;border-left:1px solid var(--bd2,#2c3447)}#refLand .rl-st:first-child{border-left:0;padding-left:2px}'
+            + '#refLand .rl-st small{display:block;font-size:12.5px;color:var(--sub,#9aa5ba);margin-bottom:6px}#refLand .rl-st b{font-size:25px;font-weight:800;color:var(--acc,#e9c46a)}'
+            + '#refLand .rl-btn{width:100%;height:58px;border:0;border-radius:16px;font-size:18px;font-weight:800;font-family:inherit;cursor:pointer;color:var(--btnTxt,#1a1204);background:linear-gradient(135deg,var(--gift1,#f0d68a),var(--gift2,#b8963e));box-shadow:0 10px 26px rgba(0,0,0,.35)}'
+            + '#refLand .rl-btn:disabled{opacity:.7}#refLand .rl-skip{display:block;margin-top:18px;text-align:center;font-size:13px;color:var(--sub,#9aa5ba);text-decoration:underline;cursor:pointer}'
+            + '#refLand .rl-note{display:none;margin-top:16px;font-size:13px;line-height:1.65;color:var(--txt2,#c9d0de);text-align:center}';
+        document.head.appendChild(st);
+        var d = document.createElement('div'); d.id = 'refLand';
+        d.innerHTML = '<div class="rl-top"><img src="/icon-192.png" alt=""><b>Mega Income Pro</b></div>'
+            + '<div class="rl-wrap"><div class="rl-tag">টাস্ক করে আয়</div>'
+            + '<h1>সহজ কাজ করে <span>আসল টাকা আয় করুন</span></h1>'
+            + '<p class="rl-p">অ্যাপ ইনস্টল করুন, সহজ টাস্ক করুন আর বন্ধুদের রেফার করে কমিশন নিন।</p>'
+            + '<div class="rl-stats">'
+            + '<div class="rl-st"><small>অ্যাপ বোনাস</small><b>৳৫</b></div>'
+            + '<div class="rl-st"><small>রেফার কমিশন</small><b>২৫%</b></div>'
+            + '<div class="rl-st"><small>সর্বনিম্ন উইথড্র</small><b>৳১৫০</b></div></div>'
+            + '<button class="rl-btn" id="rlGo">📲 অ্যাপ ইনস্টল করুন</button>'
+            + '<div class="rl-note" id="rlNote">ডাউনলোড শুরু হয়েছে। শেষ হলে ফাইলটি খুলে ইনস্টল করুন (ফোন "অজানা উৎস" অনুমতি চাইলে অনুমতি দিন), তারপর অ্যাপ খুলুন।</div>'
+            + '<span class="rl-skip" id="rlSkip">ব্রাউজারে চালিয়ে যান</span></div>';
+        document.body.appendChild(d);
+        document.getElementById('rlSkip').onclick = function () { d.style.display = 'none'; };
+        document.getElementById('rlGo').onclick = function () {
+            var b = this; b.disabled = true; var done = false;
+            function dl() { if (done) return; done = true; window.location.href = APK; document.getElementById('rlNote').style.display = 'block'; b.disabled = false; }
+            var t = setTimeout(dl, 1800);
+            var data = fp(); data.code = code;
+            post('/api/refsave', data).then(function () { clearTimeout(t); dl(); }, function () { clearTimeout(t); dl(); });
+        };
+    }
+    if (validCode && isAndroid() && !inApp() && !standalone() && !inTelegram()) {
+        if (document.body) showLanding(); else document.addEventListener('DOMContentLoaded', showLanding);
+    }
+
+    /* ২) অ্যাপের ভেতরে প্রথমবার খুললে: রেফার কোড নিজে বসানো */
+    function apply(c) {
+        try { if (!detectedStartParam) detectedStartParam = c; } catch (e) {}
+        var el = document.getElementById('signupReferral');
+        if (el && !el.value) { el.value = c; el.disabled = true; }
+    }
+    if (inApp()) {
+        try {
+            if (localStorage.getItem('loggedInUserKey')) { localStorage.removeItem('claimedRef'); }
+            else if (!validCode) {
+                var saved = localStorage.getItem('claimedRef');
+                if (saved && /^\d{10}$/.test(saved)) { apply(saved); document.addEventListener('DOMContentLoaded', function () { apply(saved); }); }
+                else {
+                    var tries = +localStorage.getItem('refClaimTry') || 0;
+                    if (tries < 3) {
+                        localStorage.setItem('refClaimTry', String(tries + 1));
+                        post('/api/refclaim', fp()).then(function (o) {
+                            if (o && o.code && /^\d{10}$/.test(o.code)) { localStorage.setItem('claimedRef', o.code); apply(o.code); }
+                        }, function () {});
+                    }
+                }
+            }
+        } catch (e) {}
     }
 })();
 </script>
