@@ -120,8 +120,12 @@
         + '.rl-st small{display:block;font-size:12.5px;color:var(--sub,#9aa5ba);margin-bottom:6px}.rl-st b{font-size:25px;font-weight:800;color:var(--acc,#e6c875)}'
         + '.rl-btn{display:block;width:100%;height:58px;border:0;border-radius:16px;font-size:18px;font-weight:800;font-family:inherit;cursor:pointer;color:#1a1204;background:linear-gradient(135deg,#efd994,#b8963e);box-shadow:0 10px 26px rgba(0,0,0,.35)}'
         + '.rl-btn:disabled{opacity:.7}.rl-box{padding:16px;border-radius:16px;font-size:14px;line-height:1.7;text-align:center;color:var(--txt2,#c9d0de);border:1px solid var(--bd2,#2c3447);background:var(--card,#0f1a30)}'
-        + '.rl-note{display:none;margin-top:16px;font-size:13px;line-height:1.7;text-align:center;color:var(--txt2,#c9d0de)}.rl-note a{color:var(--acc,#e6c875)}';
+        + '.rl-note{display:none;margin-top:16px;font-size:13px;line-height:1.7;text-align:center;color:var(--txt2,#c9d0de)}.rl-note a{color:var(--acc,#e6c875)}'
+        + '.rl-live{display:none;align-items:center;gap:10px;padding:11px 18px;background:#0a0e18;border-bottom:1px solid #1f2940;font-size:14px;color:#d6dcea;white-space:nowrap;overflow:hidden}'
+        + '.rl-live i{flex:none;font-style:normal;font-size:11px;font-weight:800;letter-spacing:.3px;color:#06210f;background:#2ecc71;padding:3px 8px;border-radius:6px}'
+        + '.rl-live span{overflow:hidden;text-overflow:ellipsis;transition:opacity .35s}.rl-live b{color:var(--acc,#e6c875);font-weight:700}';
     var body = '<div class="rl-top"><img src="/icon-192.png" alt=""><b>Mega Income Pro</b></div>'
+        + '<div class="rl-live" id="rlLive"><i>LIVE</i><span id="rlLiveTx"></span></div>'
         + '<div class="rl-wrap"><div class="rl-tag">টাস্ক করে আয়</div>'
         + '<h1>সহজ কাজ করে <span>আসল টাকা আয় করুন</span></h1>'
         + '<p class="rl-p">লগইন ও সব কাজ এখন শুধু অ্যাপে করা যায়। অ্যাপ ইনস্টল করুন, সহজ টাস্ক করুন আর বন্ধুদের রেফার করে কমিশন নিন।</p>'
@@ -144,6 +148,36 @@
                 .then(function () { clearTimeout(t); dl(); }, function () { clearTimeout(t); dl(); });
         } else { clearTimeout(t); dl(); }
     });
+
+    /* LIVE লাইন: শুধু আসল সফল উইথড্র (সার্ভার থেকে); খুব কম আসল উইথড্র থাকলে লুকানো থাকে */
+    function bn(n) { return String(n).replace(/\d/g, function (d) { return '০১২৩৪৫৬৭৮৯'.charAt(d); }); }
+    function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+    function ago(t) {
+        var s = Math.max(0, Math.floor((Date.now() - t) / 1000));
+        if (s < 60) return 'এইমাত্র';
+        if (s < 3600) return bn(Math.floor(s / 60)) + ' মিনিট আগে';
+        if (s < 86400) return bn(Math.floor(s / 3600)) + ' ঘণ্টা আগে';
+        return bn(Math.floor(s / 86400)) + ' দিন আগে';
+    }
+    try {
+        fetch(API + '/api/livewd', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' })
+            .then(function (r) { return r.json(); })
+            .then(function (o) {
+                var items = (o && o.items) || [];
+                if (items.length < 3) return;
+                var box = document.getElementById('rlLive'), tx = document.getElementById('rlLiveTx'), i = 0;
+                function show() {
+                    var x = items[i % items.length]; i++;
+                    tx.style.opacity = 0;
+                    setTimeout(function () {
+                        tx.innerHTML = '<b>' + esc(x.m) + '</b> ' + esc(x.n) + ' ' + ago(x.t) + ' <b>৳' + bn(x.a) + '</b> তুলেছে';
+                        tx.style.opacity = 1;
+                    }, 350);
+                }
+                box.style.display = 'flex'; tx.innerHTML = ''; show();
+                setInterval(show, 4500);
+            }).catch(function () {});
+    } catch (e) {}
 })();
 </script>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -10603,6 +10637,40 @@ body:has(#tgGate.show) .mp-ov{z-index:2147483001 !important}
             }
         } catch (e) {}
     }
+})();
+</script>
+<script>
+/* ===== সাইনআপে রেফার কোড আবশ্যক ও সঠিক হতে হবে (ভুল বা ফাঁকা কোডে সাইনআপ হবে না) ===== */
+(function () {
+    function setup() {
+        var el = document.getElementById('signupReferral');
+        if (!el) return;
+        el.placeholder = 'রেফার কোড দিন (আবশ্যক)';
+        var lb = el.parentNode && el.parentNode.previousElementSibling;
+        if (lb && /REFERRAL/i.test(lb.textContent)) lb.textContent = 'REFERRAL CODE (REQUIRED)';
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup); else setup();
+    var orig = window.handleSignup, busy = false;
+    if (typeof orig !== 'function') return;
+    window.handleSignup = function () {
+        if (busy) return;
+        var el = document.getElementById('signupReferral');
+        var code = ((el && el.value) || '').trim();
+        if (!code) { alert('❌ রেফার কোড ছাড়া অ্যাকাউন্ট খোলা যাবে না! রেফার লিংকে ক্লিক করে আসুন অথবা সঠিক রেফার কোড দিন।'); return; }
+        if (!/^\d{10}$/.test(code)) { alert('❌ রেফার কোড সঠিক নয়! সঠিক ১০ ডিজিটের রেফার কোড দিন।'); return; }
+        busy = true;
+        try { showAuthLoader(); } catch (e) {}
+        db.ref('users').orderByChild('refCode').equalTo(code).once('value').then(function (snap) {
+            busy = false;
+            try { hideAuthLoader(); } catch (e) {}
+            if (!snap.exists()) { alert('❌ এই রেফার কোডটি সঠিক নয়! সঠিক রেফার কোড দিন।'); return; }
+            orig();
+        }).catch(function () {
+            busy = false;
+            try { hideAuthLoader(); } catch (e) {}
+            alert('⚠️ ইন্টারনেট সমস্যা, আবার চেষ্টা করুন।');
+        });
+    };
 })();
 </script>
 </body>
