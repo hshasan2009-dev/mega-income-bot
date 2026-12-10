@@ -149,7 +149,7 @@
         } else { clearTimeout(t); dl(); }
     });
 
-    /* LIVE লাইন: শুধু আসল সফল উইথড্র (সার্ভার থেকে); খুব কম আসল উইথড্র থাকলে লুকানো থাকে */
+    /* LIVE লাইন: শুধু আসল সফল উইথড্র (সার্ভার থেকে)। ৪৮ ঘণ্টায় ৩টি+ থাকলে লাইভ, নইলে গত ৩০ দিনের আসল সংখ্যা */
     function bn(n) { return String(n).replace(/\d/g, function (d) { return '০১২৩৪৫৬৭৮৯'.charAt(d); }); }
     function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
     function ago(t) {
@@ -157,25 +157,44 @@
         if (s < 60) return 'এইমাত্র';
         if (s < 3600) return bn(Math.floor(s / 60)) + ' মিনিট আগে';
         if (s < 86400) return bn(Math.floor(s / 3600)) + ' ঘণ্টা আগে';
-        return bn(Math.floor(s / 86400)) + ' দিন আগে';
+        return 'গতকাল';
     }
+    var box = document.getElementById('rlLive'), tx = document.getElementById('rlLiveTx'), badge = box && box.getElementsByTagName('i')[0], timer = null;
+    function paint(o) {
+        if (!box || !o || !o.ok) return false;
+        if (timer) { clearInterval(timer); timer = null; }
+        if (o.mode === 'live') {
+            var items = (o.items || []).filter(function (x) { return Date.now() - x.t < 172800000; });
+            if (items.length < 3) return false;
+            var i = 0;
+            badge.textContent = 'LIVE';
+            var show = function () {
+                var x = items[i % items.length]; i++;
+                tx.innerHTML = '<b>' + esc(x.m) + '</b> ' + esc(x.n) + ' ' + ago(x.t) + ' <b>৳' + bn(x.a) + '</b> তুলেছে';
+            };
+            box.style.display = 'flex'; show();
+            timer = setInterval(function () { tx.style.opacity = 0; setTimeout(function () { show(); tx.style.opacity = 1; }, 300); }, 4500);
+            return true;
+        }
+        if (o.mode === 'summary' && o.n >= 3) {
+            badge.textContent = 'সফল';
+            tx.innerHTML = 'গত ৩০ দিনে ' + (o.exact ? '' : 'কমপক্ষে ') + '<b>' + bn(o.n) + ' জন</b> সফলভাবে উইথড্র করেছেন';
+            box.style.display = 'flex';
+            return true;
+        }
+        box.style.display = 'none';
+        return false;
+    }
+    try {
+        var c = JSON.parse(localStorage.getItem('lwC') || 'null');
+        if (c && c.o && Date.now() - c.t < 86400000) paint(c.o); // আগের বার দেখা তথ্য সাথে সাথে দেখানো
+    } catch (e) {}
     try {
         fetch(API + '/api/livewd', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' })
             .then(function (r) { return r.json(); })
             .then(function (o) {
-                var items = (o && o.items) || [];
-                if (items.length < 3) return;
-                var box = document.getElementById('rlLive'), tx = document.getElementById('rlLiveTx'), i = 0;
-                function show() {
-                    var x = items[i % items.length]; i++;
-                    tx.style.opacity = 0;
-                    setTimeout(function () {
-                        tx.innerHTML = '<b>' + esc(x.m) + '</b> ' + esc(x.n) + ' ' + ago(x.t) + ' <b>৳' + bn(x.a) + '</b> তুলেছে';
-                        tx.style.opacity = 1;
-                    }, 350);
-                }
-                box.style.display = 'flex'; tx.innerHTML = ''; show();
-                setInterval(show, 4500);
+                if (!paint(o) && box) box.style.display = 'none';
+                try { localStorage.setItem('lwC', JSON.stringify({ t: Date.now(), o: o })); } catch (e) {}
             }).catch(function () {});
     } catch (e) {}
 })();
