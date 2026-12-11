@@ -154,14 +154,6 @@
     /* LIVE লাইন: শুধু আসল সফল উইথড্র, একটার পর একটা। ৪৮ ঘণ্টার মধ্যের হলে LIVE + আসল সময়; তার আগের হলে কোনো সময় না দেখিয়ে "সফল" */
     function bn(n) { return String(n).replace(/\d/g, function (d) { return '০১২৩৪৫৬৭৮৯'.charAt(d); }); }
     function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-    function ago(t) {
-        var s = Math.max(0, Math.floor((Date.now() - t) / 1000));
-        if (s < 60) return 'এইমাত্র';
-        if (s < 3600) return bn(Math.floor(s / 60)) + ' মিনিট আগে';
-        if (s < 86400) return bn(Math.floor(s / 3600)) + ' ঘণ্টা আগে';
-        if (s < 172800) return 'গতকাল';
-        return bn(Math.floor(s / 86400)) + ' দিন আগে';
-    }
     var box = document.getElementById('rlLive'), tx = document.getElementById('rlLiveTx'), badge = box && box.getElementsByTagName('i')[0], timer = null, shown = false;
     function paint(o) {
         if (!box || !o || !o.ok || !o.items || !o.items.length) return false;
@@ -169,21 +161,20 @@
         var items = o.items, i = 0;
         var show = function () {
             var x = items[i % items.length]; i++;
-            var fresh = Date.now() - x.t < 345600000; // আসল সময় ৩ দিন পর্যন্ত দেখানো; তার আগের হলে কোনো সময় দেখানো হয় না
-            badge.textContent = fresh ? 'LIVE' : 'সফল';
-            tx.innerHTML = '<b>' + esc(x.m) + '</b> ' + esc(x.n) + (fresh ? ' · ' + ago(x.t) : '') + ' · <b>' + bn(x.a) + ' টাকা</b> উইথড্র সফল';
+            badge.textContent = 'LIVE';
+            tx.innerHTML = '<b>' + esc(x.m) + '</b> ' + esc(x.n) + ' · <b>' + bn(x.a) + ' টাকা</b> উইথড্র সফল';
         };
         box.style.display = 'flex'; show(); shown = true;
         if (items.length > 1) timer = setInterval(function () { tx.style.opacity = 0; setTimeout(function () { show(); tx.style.opacity = 1; }, 300); }, 4500);
         return true;
     }
     try {
-        var c = JSON.parse(localStorage.getItem('lwC3') || 'null');
+        var c = JSON.parse(localStorage.getItem('lwC4') || 'null');
         if (c && c.o && Date.now() - c.t < 86400000) paint(c.o); // আগের বার দেখা তথ্য সাথে সাথে দেখানো
     } catch (e) {}
     if (lwP) lwP.then(function (o) {
         paint(o);
-        try { localStorage.setItem('lwC3', JSON.stringify({ t: Date.now(), o: o })); } catch (e) {}
+        try { localStorage.setItem('lwC4', JSON.stringify({ t: Date.now(), o: o })); } catch (e) {}
     }).catch(function () {});
 })();
 </script>
