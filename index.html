@@ -10622,7 +10622,7 @@ body:has(#tgGate.show) .mp-ov{z-index:2147483001 !important}
     }
     if (inApp()) {
         try {
-            if (localStorage.getItem('loggedInUserKey')) { localStorage.removeItem('claimedRef'); }
+            if (localStorage.getItem('loggedInUserKey')) { /* লগইন করা অবস্থায় কোড মুছবে না, স্থায়ী থাকবে */ }
             else if (!validCode) {
                 var saved = localStorage.getItem('claimedRef');
                 if (saved && /^\d{10}$/.test(saved)) { apply(saved); document.addEventListener('DOMContentLoaded', function () { apply(saved); }); }
