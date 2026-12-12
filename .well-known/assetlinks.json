@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.megaincome.app",
+      "sha256_cert_fingerprints": ["DE:AA:89:D9:DE:4D:1F:26:20:39:40:0A:8A:F1:2C:60:E3:8E:D0:8D:81:69:2C:D5:22:66:F6:A3:83:90:B1:93"]
+    }
+  }
+]
