@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B1220">
+<title>Mega Income অ্যাপ</title>
+<style>
+:root{--bg:#0B1220;--card:#101A2E;--gold:#E8C872;--gold2:#c9a24a;--txt:#fff;--sub:#B9C0D0;--mut:#8B94A8;--line:rgba(232,200,114,.35)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--txt);font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{display:flex;justify-content:center;padding:max(24px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom));
+  background:radial-gradient(120% 70% at 50% -10%,#1b2a4a 0%,rgba(11,18,32,0) 60%),var(--bg)}
+.wrap{width:100%;max-width:420px;margin:auto 0}
+.card{background:linear-gradient(180deg,#13203a,#0f1930);border:1.5px solid var(--line);border-radius:26px;padding:30px 22px 24px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.logo{width:96px;height:96px;border-radius:22px;display:block;margin:0 auto 16px;box-shadow:0 0 0 4px rgba(232,200,114,.18),0 12px 28px rgba(0,0,0,.45);background:#0b1220;object-fit:cover}
+h1{margin:0;font-size:24px;font-weight:800;color:var(--gold);letter-spacing:.2px}
+.sub{margin:6px 0 0;color:var(--sub);font-size:14.5px}
+.ver{display:none;margin:14px auto 0;padding:5px 14px;border-radius:30px;background:var(--gold);color:#1a1204;font-weight:800;font-size:13px}
+.ver.show{display:inline-block}
+.steps{list-style:none;margin:22px 0 22px;padding:0;text-align:left;display:flex;flex-direction:column;gap:10px}
+.steps li{display:flex;gap:12px;align-items:flex-start;color:var(--sub);font-size:14.5px;line-height:1.5}
+.steps b{flex:none;width:24px;height:24px;border-radius:50%;background:rgba(232,200,114,.16);color:var(--gold);font-size:13px;display:grid;place-items:center;margin-top:1px}
+.go{width:100%;height:58px;border:none;border-radius:16px;background:linear-gradient(135deg,#f2d98a,#d9ad3f);color:#1a1204;font-family:inherit;font-size:17px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;box-shadow:0 10px 24px rgba(217,173,63,.28);position:relative;overflow:hidden}
+.go:active{transform:scale(.98)}
+.go svg{width:22px;height:22px;flex:none}
+.go.busy{pointer-events:none}
+.go.busy::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.4) 50%,transparent 70%);transform:translateX(-100%);animation:sh 1.2s ease-in-out infinite}
+@keyframes sh{to{transform:translateX(100%)}}
+.spin{width:20px;height:20px;border-radius:50%;border:2.6px solid #1a1204;border-right-color:transparent;animation:sp .75s linear infinite;flex:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+.dots i{font-style:normal;animation:dt 1.2s infinite both}.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+@keyframes dt{0%,80%,100%{opacity:.2}40%{opacity:1}}
+.fb{display:none;margin-top:16px;padding:14px;border-radius:16px;background:rgba(255,255,255,.04);border:1px dashed var(--line);text-align:left}
+.fb.show{display:block}
+.fb p{margin:0 0 10px;color:var(--sub);font-size:14px;line-height:1.55}
+.dl{display:flex;align-items:center;justify-content:center;gap:9px;height:48px;border-radius:13px;border:1.5px solid var(--gold);color:var(--gold);text-decoration:none;font-weight:800;font-size:15.5px}
+.dl svg{width:20px;height:20px}
+.hint{margin-top:16px;display:flex;gap:10px;align-items:flex-start;text-align:left;color:var(--mut);font-size:13px;line-height:1.55}
+.hint svg{width:18px;height:18px;flex:none;margin-top:2px;color:var(--gold2)}
+.note{display:none;margin:0 0 4px;padding:14px;border-radius:14px;background:rgba(232,200,114,.08);border:1px solid var(--line);color:var(--sub);font-size:14.5px;line-height:1.6;text-align:left}
+.note.show{display:block}
+.alt{display:none;margin-top:14px}
+.alt.show{display:block}
+.ico{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-open" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 20h14"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".9" fill="currentColor" stroke="none"/></symbol>
+</defs></svg>
+
+<div class="wrap"><div class="card">
+  <img class="logo" src="/icon-192.png" alt="Mega Income">
+  <h1>Mega Income অ্যাপ</h1>
+  <p class="sub">অফিসিয়াল অ্যান্ড্রয়েড অ্যাপ</p>
+  <div class="ver" id="ver"></div>
+
+  <div id="android">
+    <ul class="steps">
+      <li><b>১</b><span>নিচের বাটনে একবার চাপুন।</span></li>
+      <li><b>২</b><span>অ্যাপ ফোনে থাকলে সরাসরি খুলে যাবে।</span></li>
+      <li><b>৩</b><span>না থাকলে সর্বশেষ ভার্সন ডাউনলোড হবে, তখন ইনস্টল করে নিন।</span></li>
+    </ul>
+    <button class="go" id="go" type="button"><svg class="ico"><use href="#i-open"/></svg><span>অ্যাপ খুলুন / ইনস্টল করুন</span></button>
+
+    <div class="fb" id="fb">
+      <p>অ্যাপ খোলেনি বা ডাউনলোড শুরু হয়নি? নিচের বাটনে চেপে সরাসরি সর্বশেষ ভার্সন নামিয়ে ইনস্টল করুন।</p>
+      <a class="dl" id="dl" href="#"><svg class="ico"><use href="#i-dl"/></svg>সরাসরি ডাউনলোড করুন</a>
+    </div>
+
+    <div class="hint"><svg class="ico"><use href="#i-info"/></svg><span>টেলিগ্রামের ভেতরের ব্রাউজারে বাটন কাজ না করলে, উপরের তিন ডট (&#8942;) মেনু থেকে <b>Open in Chrome</b> দিয়ে এই পেজ আবার খুলুন।</span></div>
+  </div>
+
+  <div id="other" style="display:none">
+    <div class="note show" id="note"></div>
+    <div class="alt show" id="alt"><a class="dl" href="/"><svg class="ico"><use href="#i-open"/></svg>সাইটে যান</a></div>
+  </div>
+</div></div>
+
+<script>
+(function () {
+  var DEF_APK = "https://github.com/hshasan2009-dev/mega-income-app/releases/latest/download/Mega-Income.apk";
+  var PKG = "com.megaincome.app";
+  var apk = DEF_APK;
+  var ua = navigator.userAgent || "";
+  var $ = function (i) { return document.getElementById(i); };
+
+  // অ্যাপের ভেতর থেকেই খুললে সরাসরি সাইটে পাঠানো
+  if (/MegaIncomeApp/.test(ua)) { location.replace("/"); return; }
+
+  var isAndroid = /Android/i.test(ua);
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+
+  // Chrome-এর intent লিংক: অ্যাপ থাকলে খোলে, না থাকলে ডাউনলোড লিংকে যায়
+  function intentUrl() {
+    return "intent://open#Intent;scheme=megaincome;package=" + PKG + ";S.browser_fallback_url=" + encodeURIComponent(apk) + ";end";
+  }
+  window.megaIntentUrl = intentUrl;
+
+  function setApk(u) { apk = u; $("dl").href = u; }
+  setApk(DEF_APK);
+
+  // সর্বশেষ ভার্সনের তথ্য (app-version.json থেকে, নিজে হাতে আপডেট করা ফাইল)
+  try {
+    fetch("/app-version.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        if (!j) return;
+        if (typeof j.apkUrl === "string" && /^https:\/\//.test(j.apkUrl)) setApk(j.apkUrl);
+        var v = j.versionName || (j.versionCode ? "v" + j.versionCode : "");
+        if (v) { var e = $("ver"); e.textContent = "সর্বশেষ ভার্সন " + v; e.className = "ver show"; }
+      }).catch(function () {});
+  } catch (e) {}
+
+  if (!isAndroid) {
+    $("android").style.display = "none";
+    $("other").style.display = "block";
+    $("note").textContent = isIOS
+      ? "এই অ্যাপটি শুধু অ্যান্ড্রয়েড ফোনের জন্য। আইফোনে সাইটটি সরাসরি ব্রাউজারে খুলে ব্যবহার করুন।"
+      : "এই অ্যাপটি অ্যান্ড্রয়েড ফোনে ইনস্টল হয়। এই লিংকটি আপনার অ্যান্ড্রয়েড ফোনে খুলুন।";
+    return;
+  }
+
+  var btn = $("go"), label = btn.querySelector("span"), icon = btn.querySelector("svg");
+  var idle = label.textContent, timer = null, left = false;
+  function onLeave() { left = true; }
+  function setBusy(on) {
+    if (on) {
+      btn.classList.add("busy");
+      icon.style.display = "none";
+      label.style.display = "flex"; label.style.alignItems = "center"; label.style.gap = "10px";
+      label.innerHTML = "<span class='spin'></span><span>খোলা হচ্ছে<span class='dots'><i>.</i><i>.</i><i>.</i></span></span>";
+    } else {
+      btn.classList.remove("busy");
+      icon.style.display = "";
+      label.removeAttribute("style");
+      label.textContent = idle;
+    }
+  }
+  btn.addEventListener("click", function () {
+    left = false;
+    document.addEventListener("visibilitychange", function () { if (document.hidden) onLeave(); });
+    window.addEventListener("pagehide", onLeave);
+    setBusy(true);
+    $("fb").className = "fb";
+    location.href = intentUrl();
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      setBusy(false);
+      if (!left) $("fb").className = "fb show";
+    }, 3200);
+  });
+})();
+</script>
+</body>
+  </html>
