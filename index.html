@@ -143,6 +143,9 @@
         function dl() { if (done) return; done = true; window.location.href = APK; document.getElementById('rlNote').style.display = 'block'; b.disabled = false; }
         var t = setTimeout(dl, 1800);
         if (/^\d{10}$/.test(code)) {
+            var cpTxt = 'MEGAREF:' + code;
+            var cpFb = function () { try { var ta = document.createElement('textarea'); ta.value = cpTxt; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); } catch (e) {} };
+            try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(cpTxt).catch(cpFb); else cpFb(); } catch (e) { cpFb(); }
             var w = screen.width || 0, h = screen.height || 0, tz = '';
             try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
             fetch(API + '/api/refsave', { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
@@ -10624,12 +10627,20 @@ body:has(#tgGate.show) .mp-ov{z-index:2147483001 !important}
                 var saved = localStorage.getItem('claimedRef');
                 if (saved && /^\d{10}$/.test(saved)) { apply(saved); document.addEventListener('DOMContentLoaded', function () { apply(saved); }); }
                 else {
+                    var clip = '';
+                    try { if (window.MegaApp && typeof window.MegaApp.getClip === 'function') clip = String(window.MegaApp.getClip() || ''); } catch (e) {}
+                    if (/^\d{10}$/.test(clip)) {
+                        localStorage.setItem('claimedRef', clip);
+                        try { window.MegaApp.clearClip(); } catch (e) {}
+                        apply(clip); document.addEventListener('DOMContentLoaded', function () { apply(clip); });
+                    } else {
                     var tries = +localStorage.getItem('refClaimTry') || 0;
                     if (tries < 3) {
                         localStorage.setItem('refClaimTry', String(tries + 1));
                         post('/api/refclaim', fp()).then(function (o) {
                             if (o && o.code && /^\d{10}$/.test(o.code)) { localStorage.setItem('claimedRef', o.code); apply(o.code); }
                         }, function () {});
+                    }
                     }
                 }
             }
