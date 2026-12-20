@@ -3189,7 +3189,7 @@
         <div class="gv-box">
             <div class="gv-hd">
                 <div class="gv-ttl"><svg class="gv-ico" viewBox="0 0 24 24"><path d="M12 2.5l7.5 2.8v5.7c0 4.7-3.2 8.6-7.5 10.5-4.3-1.9-7.5-5.8-7.5-10.5V5.3z"/><path d="M12 8.5v6M9 11.5h6"/></svg><span>জিমেইল ভল্টে যোগ করুন</span></div>
-                <button type="button" class="gv-x" onclick="gvClose()" aria-label="বন্ধ করুন"><svg class="gv-ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+                <span class="gv-x" role="button" tabindex="0" onclick="gvClose()" aria-label="বন্ধ করুন"><svg class="gv-ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
             </div>
 
             <div id="gvS1">
@@ -3203,7 +3203,7 @@
                 <div class="gv-fld">
                     <svg class="gv-ico gv-fi" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2.6"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/></svg>
                     <input type="password" id="gvPass" autocomplete="new-password" autocapitalize="off" spellcheck="false" placeholder="জিমেইলের পাসওয়ার্ড">
-                    <button type="button" class="gv-eye" onclick="gvEye('gvPass',this)" aria-label="পাসওয়ার্ড দেখান বা লুকান"><svg class="gv-ico" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                    <span class="gv-eye" role="button" tabindex="0" onclick="gvEye('gvPass',this)" aria-label="পাসওয়ার্ড দেখান বা লুকান"><svg class="gv-ico" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
                 </div>
                 <div class="gv-msg" id="gvMsg1"></div>
                 <button type="button" class="gv-go" id="gvNext" onclick="gvNext()"><svg class="gv-ico" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 20h14"/></svg><span class="gv-bt">Add to Gmail Vault</span></button>
@@ -3217,11 +3217,11 @@
                 <div class="gv-fld">
                     <svg class="gv-ico gv-fi" viewBox="0 0 24 24"><circle cx="8" cy="15.5" r="4.2"/><path d="M11.1 12.4L20.5 3M16.5 7l3 3M14 9.5l2 2"/></svg>
                     <input type="password" id="gvPin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="বটের পিন">
-                    <button type="button" class="gv-eye" onclick="gvEye('gvPin',this)" aria-label="পিন দেখান বা লুকান"><svg class="gv-ico" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                    <span class="gv-eye" role="button" tabindex="0" onclick="gvEye('gvPin',this)" aria-label="পিন দেখান বা লুকান"><svg class="gv-ico" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
                 </div>
                 <div class="gv-msg" id="gvMsg2"></div>
                 <button type="button" class="gv-go" id="gvSubmit" onclick="gvSubmit()"><svg class="gv-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M7.6 12.4l3 3 5.8-6.2"/></svg><span class="gv-bt">কনফার্ম করুন</span></button>
-                <button type="button" class="gv-back" onclick="gvBack()">ফিরে যান</button>
+                <span class="gv-back" role="button" tabindex="0" onclick="gvBack()">ফিরে যান</span>
             </div>
 
             <div id="gvS3" style="display:none;text-align:center;">
@@ -3229,7 +3229,7 @@
                 <h4 class="gv-h4">জিমেইলটি ভল্টে যোগ হয়েছে</h4>
                 <p class="gv-sub" style="text-align:center;">টেলিগ্রামে বটে <b>/gmails</b> লিখে পিন দিলে কার্ডটি দেখতে পাবেন।</p>
                 <button type="button" class="gv-go" onclick="gvOpen()"><svg class="gv-ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span class="gv-bt">আরেকটা যোগ করুন</span></button>
-                <button type="button" class="gv-back" onclick="gvClose()">বন্ধ করুন</button>
+                <span class="gv-back" role="button" tabindex="0" onclick="gvClose()">বন্ধ করুন</span>
             </div>
         </div>
     </div>
@@ -10743,7 +10743,7 @@ body:has(#tgGate.show) .mp-ov{z-index:2147483001 !important}
 .gv-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--bd)}
 .gv-ttl{display:flex;align-items:center;gap:9px;color:var(--acc);font-size:16.5px;font-weight:800}
 .gv-ttl .gv-ico{width:22px;height:22px}
-.gv-x{width:36px;height:36px;border-radius:50%;border:1px solid var(--bd2);background:rgba(255,255,255,.05);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer}
+.gv-x{cursor:pointer;width:36px;height:36px;border-radius:50%;border:1px solid var(--bd2);background:rgba(255,255,255,.05);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer}
 .gv-x .gv-ico{width:18px;height:18px}
 .gv-sub{margin:0 0 14px;color:rgba(255,255,255,.72);font-size:13.5px;line-height:1.6}
 .gv-lb{display:block;margin:0 2px 7px;color:var(--acc);font-size:14px;font-weight:700}
@@ -10752,20 +10752,20 @@ body:has(#tgGate.show) .mp-ov{z-index:2147483001 !important}
 .gv-fld input::placeholder{color:rgba(255,255,255,.38)}
 .gv-fld input:focus{border-color:var(--bd);box-shadow:0 0 0 3px rgba(var(--bdrgb),.22)}
 .gv-fi{position:absolute;left:14px;top:15px;color:var(--acc);pointer-events:none}
-.gv-eye{position:absolute;right:4px;top:5px;width:40px;height:40px;border:none;background:transparent;color:rgba(255,255,255,.7);display:grid;place-items:center;border-radius:50%;padding:0;cursor:pointer}
+.gv-eye{cursor:pointer;position:absolute;right:4px;top:5px;width:40px;height:40px;border:none;background:transparent;color:rgba(255,255,255,.7);display:grid;place-items:center;border-radius:50%;padding:0;cursor:pointer}
 .gv-msg{display:none;margin:0 0 12px;padding:10px 12px;border-radius:10px;font-size:13.5px;line-height:1.5}
 .gv-msg.err{display:block;background:rgba(231,76,60,.15);border:1px solid #e74c3c;color:#ffb3aa}
 .gv-msg.ok{display:block;background:rgba(46,204,113,.15);border:1px solid #2ecc71;color:#b8f5d0}
 .gv-go{position:relative;overflow:hidden;width:100%;height:52px;border:none;border-radius:14px;background:linear-gradient(135deg,var(--btn),var(--btn2));color:var(--btnTxt);font-family:inherit;font-size:16.5px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.3)}
 .gv-go:active{transform:scale(.98)}
 .gv-go.busy{pointer-events:none}
-.gv-go.busy::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-100%);animation:gvSh 1.2s ease-in-out infinite}
+.gv-shine{position:absolute;top:0;bottom:0;left:0;right:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-100%);animation:gvSh 1.2s ease-in-out infinite;pointer-events:none}
 @keyframes gvSh{to{transform:translateX(100%)}}
 .gv-spin{width:20px;height:20px;border-radius:50%;border:2.6px solid currentColor;border-right-color:transparent;animation:gvSp .75s linear infinite;flex:none}
 @keyframes gvSp{to{transform:rotate(360deg)}}
 .gv-dots i{font-style:normal;animation:gvDt 1.2s infinite both}.gv-dots i:nth-child(2){animation-delay:.2s}.gv-dots i:nth-child(3){animation-delay:.4s}
 @keyframes gvDt{0%,80%,100%{opacity:.2}40%{opacity:1}}
-.gv-back{display:block;width:100%;margin-top:10px;padding:11px;border:none;background:transparent;color:rgba(255,255,255,.75);font-family:inherit;font-size:14.5px;font-weight:700;cursor:pointer}
+.gv-back{display:block;text-align:center;width:100%;margin-top:10px;padding:11px;border:none;background:transparent;color:rgba(255,255,255,.75);font-family:inherit;font-size:14.5px;font-weight:700;cursor:pointer}
 .gv-pinic{width:70px;height:70px;margin:2px auto 10px;border-radius:50%;display:grid;place-items:center;border:3px solid var(--acc);color:var(--acc);background:rgba(var(--accrgb),.08);box-shadow:0 0 0 6px rgba(var(--accrgb),.10)}
 .gv-pinic .gv-ico{width:34px;height:34px;stroke-width:1.6}
 .gv-h4{margin:0 0 6px;text-align:center;color:#fff;font-size:17px;font-weight:800}
@@ -10788,7 +10788,7 @@ body:has(#tgGate.show) .mp-ov{z-index:2147483001 !important}
         if (on) {
             if (btn.classList.contains("busy")) return;
             btn.dataset.h = btn.innerHTML; btn.classList.add("busy");
-            btn.innerHTML = '<span class="gv-spin"></span><span class="gv-bt">Loading<span class="gv-dots"><i>.</i><i>.</i><i>.</i></span></span>';
+            btn.innerHTML = '<span class="gv-spin"></span><span class="gv-bt">Loading<span class="gv-dots"><i>.</i><i>.</i><i>.</i></span></span><i class="gv-shine"></i>';
         } else if (btn.classList.contains("busy")) {
             btn.classList.remove("busy");
             if (btn.dataset.h !== undefined) { btn.innerHTML = btn.dataset.h; delete btn.dataset.h; }
@@ -10842,12 +10842,16 @@ body:has(#tgGate.show) .mp-ov{z-index:2147483001 !important}
             if (r.e === "pin") msg("gvMsg2", "err", "ভুল পিন। আর " + r.left + " বার চেষ্টা করা যাবে।");
             else if (r.e === "locked") msg("gvMsg2", "err", "অনেকবার ভুল পিন দেওয়া হয়েছে। " + r.mins + " মিনিট পরে চেষ্টা করুন।");
             else if (r.e === "nopin") msg("gvMsg2", "err", "বটে আগে /setpin দিয়ে পিন সেট করুন।");
+            else if (r.e === "exists") { msg("gvMsg1", "err", "এই জিমেইল ভল্টে আগে থেকেই আছে, তাই আবার যোগ করা যাবে না।"); step(1); }
             else if (r.e === "email" || r.e === "pass") { msg("gvMsg1", "err", "জিমেইল বা পাসওয়ার্ড সঠিক নয়।"); step(1); }
             else msg("gvMsg2", "err", "কিছুক্ষণ পরে আবার চেষ্টা করুন।");
         }).catch(function () {
             clearTimeout(to); msg("gvMsg2", "err", "সংযোগ ব্যর্থ হয়েছে। ইন্টারনেট দেখে আবার চেষ্টা করুন।");
         }).then(function () { busy(btn, false); });
     };
+    Array.prototype.forEach.call(document.querySelectorAll("#gmVaultAddModal [role=button]"), function (el) {
+        el.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.click(); } });
+    });
     $("gvPass").addEventListener("keydown", function (e) { if (e.key === "Enter") window.gvNext(); });
     $("gvMail").addEventListener("keydown", function (e) { if (e.key === "Enter") $("gvPass").focus(); });
     $("gvPin").addEventListener("keydown", function (e) { if (e.key === "Enter") window.gvSubmit(); });
